@@ -4,8 +4,11 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, BookOpen, Wrench } from 'lucide-react';
 import { GUIDES_DATA, getGuideBySlug } from '@/lib/guides-data';
 
+export const dynamicParams = true;
+export const revalidate = 86400;
+
 export function generateStaticParams() {
-  return GUIDES_DATA.map((guide) => ({ slug: guide.slug }));
+  return GUIDES_DATA.slice(0, 24).map((guide) => ({ slug: guide.slug }));
 }
 
 export async function generateMetadata({

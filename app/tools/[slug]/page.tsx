@@ -7,8 +7,11 @@ import { getGuideBySlug } from '@/lib/guides-data';
 import { ToolRenderer } from '@/components/tools/ToolRenderer';
 import { ToolIcon } from '@/components/ToolIcon';
 
+export const dynamicParams = true;
+export const revalidate = 86400;
+
 export function generateStaticParams() {
-  return TOOLS_DATA.map((tool) => ({ slug: tool.slug }));
+  return TOOLS_DATA.slice(0, 20).map((tool) => ({ slug: tool.slug }));
 }
 
 export async function generateMetadata({
