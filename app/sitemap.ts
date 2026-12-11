@@ -1,9 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { TOOLS_DATA } from '@/lib/tools-data';
-import { GUIDES_DATA } from '@/lib/guides-data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = (process.env.APP_URL || 'https://leonidahub.com').replace(/\/$/, '');
+  const baseUrl = (process.env.APP_URL || 'https://gta6tools.com').replace(/\/$/, '');
   const now = new Date();
 
   const homeEntry: MetadataRoute.Sitemap = [
@@ -22,12 +21,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  const guideEntries: MetadataRoute.Sitemap = GUIDES_DATA.map((guide) => ({
-    url: `${baseUrl}/guides/${guide.slug}`,
-    lastModified: now,
-    changeFrequency: 'monthly',
-    priority: 0.8,
-  }));
-
-  return [...homeEntry, ...toolEntries, ...guideEntries];
+  return [...homeEntry, ...toolEntries];
 }

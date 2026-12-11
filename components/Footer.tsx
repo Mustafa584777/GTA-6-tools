@@ -10,17 +10,17 @@ export function Footer() {
               href="/"
               className="text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50 font-display inline-block"
             >
-              Leonida
+              GTA 6{' '}
               <span className="bg-gradient-to-r from-pink-500 to-cyan-500 bg-clip-text text-transparent">
-                Hub
+                Tools
               </span>
             </Link>
             <p className="text-sm text-zinc-600 dark:text-zinc-400 max-w-md leading-relaxed">
-              Fast, browser-native GTA 6 preparation utilities, completion checklists, PC hardware
-              calculators, and Vice City creative tools. All progress saves locally on your device.
+              Fast, browser-native GTA 6 utilities, completion checklists, PC hardware calculators,
+              and Vice City creative tools. All progress saves locally on your device.
             </p>
             <p className="text-xs text-zinc-500 dark:text-zinc-500 leading-relaxed max-w-lg">
-              Unofficial Fan Disclaimer: LeonidaHub is an independent, unofficial fan-made utility
+              Unofficial Fan Disclaimer: GTA 6 Tools is an independent, unofficial fan-made utility
               site and is not affiliated with, endorsed by, or connected to Rockstar Games or Take-Two
               Interactive.
             </p>
@@ -28,7 +28,7 @@ export function Footer() {
 
           <div className="space-y-3">
             <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-              Popular Tools
+              Trackers &amp; Codes
             </h3>
             <ul className="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
               <li>
@@ -49,26 +49,26 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/tools/pc-requirements-checker"
+                  href="/tools/trophy-platinum-roadmap"
                   className="hover:text-pink-500 transition-colors"
                 >
-                  PC Requirements Checker
+                  Trophy &amp; Platinum Roadmap
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/tools/fps-estimator"
+                  href="/tools/collectibles-checklist"
                   className="hover:text-pink-500 transition-colors"
                 >
-                  FPS Estimator
+                  Collectibles Checklist
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/tools/license-plate-generator"
+                  href="/tools/save-slot-manager"
                   className="hover:text-pink-500 transition-colors"
                 >
-                  Leonida License Plate Maker
+                  Save Slot Manager
                 </Link>
               </li>
             </ul>
@@ -76,47 +76,47 @@ export function Footer() {
 
           <div className="space-y-3">
             <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-              Strategy Guides
+              Calculators &amp; Makers
             </h3>
             <ul className="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
               <li>
                 <Link
-                  href="/guides/gta-6-safe-codes-list"
+                  href="/tools/pc-requirements-checker"
                   className="hover:text-cyan-500 transition-colors"
                 >
-                  Safe Codes Directory
+                  PC Requirements Checker
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/guides/gta-6-pc-requirements-and-upgrade-guide"
+                  href="/tools/fps-estimator"
                   className="hover:text-cyan-500 transition-colors"
                 >
-                  PC Requirements &amp; Upgrades
+                  FPS Estimator
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/guides/how-to-make-money-fast-in-gta-6"
+                  href="/tools/download-storage-calculator"
                   className="hover:text-cyan-500 transition-colors"
                 >
-                  How to Make Money Fast
+                  Download &amp; Storage Calc
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/guides/gta-6-100-percent-completion-guide"
+                  href="/tools/license-plate-generator"
                   className="hover:text-cyan-500 transition-colors"
                 >
-                  100% Completion Guide
+                  Leonida License Plate Maker
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/guides/gta-6-download-size-and-storage-prep"
+                  href="/tools/money-goal-planner"
                   className="hover:text-cyan-500 transition-colors"
                 >
-                  Download &amp; SSD Prep
+                  Money Goal Planner
                 </Link>
               </li>
             </ul>
@@ -124,11 +124,8 @@ export function Footer() {
         </div>
 
         <div className="mt-10 pt-6 border-t border-zinc-200 dark:border-[#27272A] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-500">
-          <p>© {new Date().getFullYear()} LeonidaHub. Independent Fan Utility Hub.</p>
-          <p>
-            Affiliate Disclosure: Gear links may earn a commission at no extra cost to you as an
-            Amazon Associate.
-          </p>
+          <p>© {new Date().getFullYear()} GTA 6 Tools. Independent Fan Utility Hub.</p>
+          <p>Runs locally in your browser with zero sign-up required.</p>
         </div>
       </div>
     </footer>

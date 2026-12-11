@@ -1,6 +1,6 @@
 {
-  "name": "LeonidaHub — GTA 6 Tools, Trackers & Guides",
-  "description": "Free browser-based GTA 6 tools, 100% completion checklists, safe codes finder, PC requirements & FPS estimator, Leonida license plate maker, RP generators, and strategy guides.",
+  "name": "GTA 6 Tools",
+  "description": "Free browser-based GTA 6 tools, 100% completion checklists, safe codes finder, PC requirements & FPS estimator, Leonida license plate maker, and RP generators.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

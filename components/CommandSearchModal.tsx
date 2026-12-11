@@ -2,9 +2,8 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Search, ArrowRight, BookOpen, X } from 'lucide-react';
+import { Search, ArrowRight, X } from 'lucide-react';
 import { TOOLS_DATA } from '@/lib/tools-data';
-import { GUIDES_DATA } from '@/lib/guides-data';
 import { ToolIcon } from '@/components/ToolIcon';
 
 interface CommandSearchModalProps {
@@ -20,7 +19,7 @@ function CommandSearchDialog({ onClose }: { onClose: () => void }) {
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const matchedTools = TOOLS_DATA.filter(
+    return TOOLS_DATA.filter(
       (t) =>
         !q ||
         t.title.toLowerCase().includes(q) ||
@@ -28,29 +27,14 @@ function CommandSearchDialog({ onClose }: { onClose: () => void }) {
         t.description.toLowerCase().includes(q) ||
         t.tabCategory.toLowerCase().includes(q) ||
         t.keywords.some((k) => k.toLowerCase().includes(q))
-    ).map((t) => ({
-      type: 'tool' as const,
-      title: t.title,
-      subtitle: t.tabCategory,
-      href: `/tools/${t.slug}`,
-      iconName: t.iconName,
-    }));
-
-    const matchedGuides = GUIDES_DATA.filter(
-      (g) =>
-        !q ||
-        g.title.toLowerCase().includes(q) ||
-        g.summary.toLowerCase().includes(q) ||
-        g.category.toLowerCase().includes(q)
-    ).map((g) => ({
-      type: 'guide' as const,
-      title: g.title,
-      subtitle: `Guide · ${g.readTime}`,
-      href: `/guides/${g.slug}`,
-      iconName: 'BookOpen',
-    }));
-
-    return [...matchedTools, ...matchedGuides].slice(0, 10);
+    )
+      .slice(0, 10)
+      .map((t) => ({
+        title: t.title,
+        subtitle: t.tabCategory,
+        href: `/tools/${t.slug}`,
+        iconName: t.iconName,
+      }));
   }, [query]);
 
   useEffect(() => {
@@ -85,7 +69,7 @@ function CommandSearchDialog({ onClose }: { onClose: () => void }) {
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Quick search tools and guides"
+      aria-label="Quick search tools"
     >
       <div
         className="w-full max-w-xl rounded-xl border border-zinc-200 dark:border-[#27272A] bg-white dark:bg-[#18181B] shadow-2xl overflow-hidden"
@@ -101,7 +85,7 @@ function CommandSearchDialog({ onClose }: { onClose: () => void }) {
               setQuery(e.target.value);
               setActiveIndex(0);
             }}
-            placeholder="Search 20 tools & 6 guides (e.g. safe codes, FPS, license plate)..."
+            placeholder="Search all 20 tools (e.g. safe codes, FPS, license plate)..."
             className="w-full bg-transparent text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-500 focus:outline-none"
           />
           <button
@@ -117,7 +101,7 @@ function CommandSearchDialog({ onClose }: { onClose: () => void }) {
         <div className="max-h-96 overflow-y-auto divide-y divide-zinc-100 dark:divide-zinc-800/70">
           {results.length === 0 ? (
             <div className="px-6 py-10 text-center text-sm text-zinc-500">
-              No matching tools or guides for &ldquo;{query}&rdquo;.
+              No matching tools for &ldquo;{query}&rdquo;.
             </div>
           ) : (
             results.map((item, idx) => (
@@ -137,11 +121,7 @@ function CommandSearchDialog({ onClose }: { onClose: () => void }) {
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-9 h-9 rounded-lg flex items-center justify-center border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-pink-500 shrink-0">
-                    {item.type === 'guide' ? (
-                      <BookOpen className="w-4 h-4 text-cyan-500" />
-                    ) : (
-                      <ToolIcon name={item.iconName} className="w-4 h-4" />
-                    )}
+                    <ToolIcon name={item.iconName} className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
                     <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">

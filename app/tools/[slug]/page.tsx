@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, BookOpen, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ShieldCheck } from 'lucide-react';
 import { TOOLS_DATA, getToolBySlug } from '@/lib/tools-data';
-import { getGuideBySlug } from '@/lib/guides-data';
 import { ToolRenderer } from '@/components/tools/ToolRenderer';
 import { ToolIcon } from '@/components/ToolIcon';
 
@@ -23,7 +22,7 @@ export async function generateMetadata({
   const tool = getToolBySlug(slug);
   if (!tool) return {};
 
-  const siteUrl = process.env.APP_URL || 'https://leonidahub.com';
+  const siteUrl = process.env.APP_URL || 'https://gta6tools.com';
   return {
     title: tool.seoTitle,
     description: tool.seoDescription,
@@ -48,12 +47,11 @@ export default async function ToolDetailPage({
   const tool = getToolBySlug(slug);
   if (!tool) notFound();
 
-  const relatedGuide = tool.relatedGuideSlug ? getGuideBySlug(tool.relatedGuideSlug) : undefined;
   const relatedTools = TOOLS_DATA.filter(
     (t) => t.tabCategory === tool.tabCategory && t.slug !== tool.slug
   ).slice(0, 3);
 
-  const siteUrl = process.env.APP_URL || 'https://leonidahub.com';
+  const siteUrl = process.env.APP_URL || 'https://gta6tools.com';
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -113,29 +111,6 @@ export default async function ToolDetailPage({
         <section aria-label={tool.title}>
           <ToolRenderer slug={tool.slug} />
         </section>
-
-        {/* Related Strategy Guide CTA */}
-        {relatedGuide && (
-          <section className="rounded-xl border border-zinc-200 dark:border-[#27272A] bg-white dark:bg-[#18181B] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 text-xs font-medium text-cyan-500">
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>Companion Strategy Guide · {relatedGuide.readTime}</span>
-              </div>
-              <h2 className="text-lg font-semibold text-zinc-950 dark:text-white">
-                {relatedGuide.title}
-              </h2>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">{relatedGuide.summary}</p>
-            </div>
-            <Link
-              href={`/guides/${relatedGuide.slug}`}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold text-white bg-gradient-to-r from-pink-500 to-cyan-500 whitespace-nowrap shrink-0"
-            >
-              <span>Read Guide</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </section>
-        )}
 
         {/* Related Tools */}
         {relatedTools.length > 0 && (

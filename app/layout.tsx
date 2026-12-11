@@ -26,7 +26,7 @@ const jetbrains = JetBrains_Mono({
   display: 'swap',
 });
 
-const SITE_URL = process.env.APP_URL || 'https://leonidahub.com';
+const SITE_URL = process.env.APP_URL || 'https://gta6tools.com';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -40,8 +40,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'LeonidaHub — Free GTA 6 Tools, Trackers & Leonida Guides',
-    template: '%s | LeonidaHub',
+    default: 'GTA 6 Tools — Free Trackers, Calculators & RP Generators',
+    template: '%s | GTA 6 Tools',
   },
   description:
     '100% completion checklist, safe codes finder, PC requirements & FPS estimator, Leonida license plate maker, and RP generators. Instant browser tools—no login required.',
@@ -49,16 +49,16 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'LeonidaHub — Free GTA 6 Tools, Trackers & Leonida Guides',
+    title: 'GTA 6 Tools — Free Trackers, Calculators & RP Generators',
     description:
-      '20 free browser tools for GTA 6 prep: 100% completion tracker, safe codes, FPS estimator, Leonida license plate maker, and strategy guides.',
+      '20 free browser tools for GTA 6 prep: 100% completion tracker, safe codes, FPS estimator, Leonida license plate maker, and RP generators.',
     type: 'website',
-    siteName: 'LeonidaHub',
+    siteName: 'GTA 6 Tools',
     url: SITE_URL,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'LeonidaHub — Free GTA 6 Tools, Trackers & Leonida Guides',
+    title: 'GTA 6 Tools — Free Trackers, Calculators & RP Generators',
     description:
       '20 free browser tools for GTA 6 prep: completion checklists, safe codes, PC benchmarks, and RP generators.',
   },

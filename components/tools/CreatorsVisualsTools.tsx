@@ -747,7 +747,7 @@ export function CharacterQuizTool() {
             <button
               type="button"
               onClick={() => {
-                navigator.clipboard?.writeText(`I got "${winner.title}" (${winner.idealRole}) on LeonidaHub!`);
+                navigator.clipboard?.writeText(`I got "${winner.title}" (${winner.idealRole}) on GTA 6 Tools!`);
                 setCopied(true);
                 setTimeout(() => setCopied(false), 1500);
               }}

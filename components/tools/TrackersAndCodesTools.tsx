@@ -87,7 +87,7 @@ export function CompletionTrackerTool() {
     // Header
     ctx.fillStyle = '#EC4899';
     ctx.font = 'bold 26px sans-serif';
-    ctx.fillText('LEONIDAHUB · 100% COMPLETION CARD', 64, 88);
+    ctx.fillText('GTA 6 TOOLS · 100% COMPLETION CARD', 64, 88);
 
     ctx.fillStyle = '#FFFFFF';
     ctx.font = 'bold 54px sans-serif';

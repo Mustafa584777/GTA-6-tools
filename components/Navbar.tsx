@@ -31,9 +31,9 @@ export function Navbar() {
             href="/"
             className="text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50 whitespace-nowrap shrink-0 font-display focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500 rounded"
           >
-            Leonida
+            GTA 6{' '}
             <span className="bg-gradient-to-r from-pink-500 to-cyan-500 bg-clip-text text-transparent">
-              Hub
+              Tools
             </span>
           </Link>
 
@@ -49,22 +49,22 @@ export function Navbar() {
               All Tools
             </Link>
             <Link
-              href="/#guides-hub"
+              href="/tools/100-percent-completion-tracker"
               className="whitespace-nowrap shrink-0 hover:text-zinc-950 dark:hover:text-white hover:underline underline-offset-4 transition-colors"
             >
-              Guides
+              Trackers
             </Link>
             <Link
               href="/tools/pc-requirements-checker"
               className="whitespace-nowrap shrink-0 hover:text-zinc-950 dark:hover:text-white hover:underline underline-offset-4 transition-colors"
             >
-              PC &amp; Hardware
+              PC &amp; FPS
             </Link>
             <Link
-              href="/tools/100-percent-completion-tracker"
+              href="/tools/license-plate-generator"
               className="whitespace-nowrap shrink-0 hover:text-zinc-950 dark:hover:text-white hover:underline underline-offset-4 transition-colors"
             >
-              Trackers
+              Generators
             </Link>
           </nav>
 
@@ -115,25 +115,25 @@ export function Navbar() {
               All Tools
             </Link>
             <Link
-              href="/#guides-hub"
+              href="/tools/100-percent-completion-tracker"
               onClick={() => setMobileOpen(false)}
               className="block py-2 text-sm font-medium text-zinc-800 dark:text-zinc-200"
             >
-              Guides
+              Trackers
             </Link>
             <Link
               href="/tools/pc-requirements-checker"
               onClick={() => setMobileOpen(false)}
               className="block py-2 text-sm font-medium text-zinc-800 dark:text-zinc-200"
             >
-              PC &amp; Hardware
+              PC &amp; FPS
             </Link>
             <Link
-              href="/tools/100-percent-completion-tracker"
+              href="/tools/license-plate-generator"
               onClick={() => setMobileOpen(false)}
               className="block py-2 text-sm font-medium text-zinc-800 dark:text-zinc-200"
             >
-              Trackers
+              Generators
             </Link>
           </div>
         )}
