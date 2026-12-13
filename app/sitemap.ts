@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { TOOLS_DATA } from '@/lib/tools-data';
 
+const STATIC_PAGES = ['/about', '/contact', '/privacy-policy', '/disclaimer', '/terms'];
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = (process.env.APP_URL || 'https://gta6tools.com').replace(/\/$/, '');
   const now = new Date();
@@ -21,5 +23,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  return [...homeEntry, ...toolEntries];
+  const staticEntries: MetadataRoute.Sitemap = STATIC_PAGES.map((path) => ({
+    url: `${baseUrl}${path}`,
+    lastModified: now,
+    changeFrequency: 'monthly',
+    priority: 0.5,
+  }));
+
+  return [...homeEntry, ...toolEntries, ...staticEntries];
 }

@@ -4,7 +4,7 @@ export function Footer() {
   return (
     <footer className="border-t border-zinc-200 dark:border-[#27272A] bg-zinc-100/60 dark:bg-[#09090B] mt-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-10">
           <div className="md:col-span-2 space-y-3">
             <Link
               href="/"
@@ -117,6 +117,39 @@ export function Footer() {
                   className="hover:text-cyan-500 transition-colors"
                 >
                   Money Goal Planner
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="space-y-3">
+            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              Site &amp; Legal
+            </h3>
+            <ul className="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+              <li>
+                <Link href="/about" className="hover:text-pink-500 transition-colors">
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-pink-500 transition-colors">
+                  Contact
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy-policy" className="hover:text-pink-500 transition-colors">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/disclaimer" className="hover:text-pink-500 transition-colors">
+                  Disclaimer
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="hover:text-pink-500 transition-colors">
+                  Terms of Service
                 </Link>
               </li>
             </ul>
